@@ -1,0 +1,221 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Mini Escola — Matemática & Letras (Protótipo)</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div id="app" role="application" aria-label="Mini Escola — Matemática e Letras">
+    <header>
+      <div style="display:flex;gap:14px;align-items:center">
+        <h1>Mini Escola — Aprender Brincando</h1>
+        <div class="small">(Protótipo)</div>
+      </div>
+      <div class="controls">
+        <div class="topInfo">
+          <div class="badge" id="score">Adesivos: 0</div>
+          <div class="small" id="playerLabel">Jogador: —</div>
+        </div>
+        <button id="btnHelp" class="btn secondary">Ajuda</button>
+        <button id="toggleCaptions" class="btn secondary">Legendas: On</button>
+        <button id="saveBtn" class="btn secondary">Salvar</button>
+      </div>
+    </header>
+
+    <main>
+      <!-- MENU -->
+      <section id="scene-menu" class="scene active" aria-label="Menu principal">
+        <div class="center" style="padding:8px 14px">
+          <h2>Olá! Escolha uma sala para aprender</h2>
+          <p class="small">Matemática e Letras — atividades curtas e falas infantis</p>
+          <div style="margin-top:18px" id="charSelect">
+            <h3>Escolha seu personagem</h3>
+            <div class="grid" id="chars">
+              <!-- populated by JS -->
+            </div>
+            <div style="margin-top:12px">
+              <button id="enterBtn" class="btn" disabled>Entrar</button>
+            </div>
+          </div>
+          <div style="margin-top:24px;width:100%;max-width:760px;text-align:left">
+            <h3>Salas</h3>
+            <div class="doors">
+              <div class="door" data-room="matematica" tabindex="0">
+                <h3>📊 Sala de Matemática</h3>
+                <p class="small">Contagem, somas simples e reconhecimento de números</p>
+              </div>
+              <div class="door" data-room="letras" tabindex="0">
+                <h3>🔤 Sala de Letras</h3>
+                <p class="small">Formar palavras, correspondência letra–som</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- MATEMÁTICA -->
+      <section id="scene-matematica" class="scene" aria-label="Sala de Matemática">
+        <div style="display:flex;justify-content:space-between;align-items:center">
+          <div>
+            <button id="backMenu" class="btn secondary">← Voltar</button>
+          </div>
+          <div style="text-align:center">
+            <h2>Sala de Matemática</h2>
+            <div class="small">Atividades: contagem e soma visual</div>
+          </div>
+          <div style="width:120px;text-align:right">
+            <div id="matProg" class="small">Atividades: 0 / 2</div>
+          </div>
+        </div>
+        <div class="activity" id="mathArea">
+          <!-- Activity 1: Contagem -->
+          <div id="mathCount" style="flex:1">
+            <h3>Atividade 1 — Contar objetos</h3>
+            <div class="small">
+              Arraste as bolinhas para o cesto até que o número mostrado seja atingido.
+            </div>
+            <div style="display:flex;gap:16px;margin-top:10px;align-items:flex-start">
+              <div style="flex:1">
+                <div style="font-size:22px;margin-bottom:8px">
+                  Quantas bolinhas? <strong id="targetNumber">5</strong>
+                </div>
+                <div class="dropzone" id="basket" aria-label="Cesto - arraste aqui">
+                  <div id="basketCount" style="font-weight:800">0</div>
+                </div>
+              </div>
+              <div style="width:320px">
+                <div class="small">Bolhas (arraste para o cesto):</div>
+                <div id="bubbles" class="row" style="margin-top:8px"></div>
+                <div style="margin-top:10px">
+                  <button id="resetBubbles" class="btn secondary">Reiniciar</button>
+                </div>
+              </div>
+            </div>
+            <div id="countHint" class="hint" style="margin-top:8px">
+              Dica: arraste uma bolinha para o cesto e conte em voz alta com a falinha.
+            </div>
+          </div>
+
+          <hr style="width:100%;opacity:0.08;border:0;border-top:1px dashed #e6eef2;margin:12px 0" />
+
+          <!-- Activity 2: Soma visual -->
+          <div id="mathAdd" style="flex:1">
+            <h3>Atividade 2 — Soma visual</h3>
+            <div class="small">
+              Escolha a resposta correta para a soma mostrada (clique na opção).
+            </div>
+            <div style="display:flex;gap:14px;margin-top:10px;align-items:center">
+              <div style="flex:1">
+                <div style="font-size:22px">
+                  Quanto é <strong id="leftAdd">2</strong> + <strong id="rightAdd">3</strong> ?
+                </div>
+                <div id="addVisual" style="margin-top:8px"></div>
+              </div>
+              <div style="width:360px">
+                <div id="addOptions" class="row"></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- LETRAS -->
+      <section id="scene-letras" class="scene" aria-label="Sala de Letras">
+        <div style="display:flex;justify-content:space-between;align-items:center">
+          <div>
+            <button id="backMenu2" class="btn secondary">← Voltar</button>
+          </div>
+          <div style="text-align:center">
+            <h2>Sala de Letras</h2>
+            <div class="small">Forme palavras e aprenda o som das letras</div>
+          </div>
+          <div style="width:120px;text-align:right">
+            <div id="letProg" class="small">Atividades: 0 / 2</div>
+          </div>
+        </div>
+        <div class="activity" id="lettersArea">
+          <!-- Activity 1: Formar palavra (imagem -> montar) -->
+          <div id="wordMaker" style="flex:1">
+            <h3>Atividade 1 — Formar palavra</h3>
+            <div class="small">
+              Arraste as letras para formar a palavra que corresponde à imagem.
+            </div>
+            <div style="display:flex;gap:16px;margin-top:12px;align-items:flex-start">
+              <div style="flex:1">
+                <div
+                  id="imgBox"
+                  style="width:220px;height:160px;border-radius:12px;background:#fff;display:flex;align-items:center;justify-content:center;font-size:64px"
+                ></div>
+                <div class="small" style="margin-top:6px">Imagem</div>
+              </div>
+              <div style="flex:2">
+                <div
+                  id="dropSlots"
+                  class="row"
+                  style="min-height:52px;padding:6px;border-radius:8px;border:2px dashed #e6eef2"
+                ></div>
+                <div id="lettersPool" class="row" style="margin-top:8px"></div>
+              </div>
+            </div>
+          </div>
+
+          <hr style="width:100%;opacity:0.08;border:0;border-top:1px dashed #e6eef2;margin:12px 0" />
+
+          <!-- Activity 2: Correspondência letra-som -->
+          <div id="letterSound" style="flex:1">
+            <h3>Atividade 2 — Letra e som</h3>
+            <div class="small">
+              Clique na letra e escute o som. Depois selecione a imagem que começa com esse som.
+            </div>
+            <div style="display:flex;gap:12px;margin-top:12px;align-items:flex-start">
+              <div style="flex:1">
+                <div style="font-size:22px">
+                  Letra: <strong id="soundLetter">A</strong>
+                </div>
+                <div style="margin-top:8px">
+                  <button id="playLetter" class="btn">Ouvir</button>
+                </div>
+              </div>
+              <div style="flex:2">
+                <div id="soundOptions" class="row"></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- HELP -->
+      <section id="scene-help" class="scene" aria-label="Ajuda">
+        <div class="center">
+          <h2>Como jogar</h2>
+          <div style="max-width:680px;text-align:left">
+            <ol>
+              <li>Escolha um personagem e clique em Entrar.</li>
+              <li>No menu, escolha a Sala de Matemática ou Letras.</li>
+              <li>Atividades são curtas — siga as instruções e ouça a falinha.</li>
+              <li>Cada atividade completa dá um adesivo (Salve para manter o progresso).</li>
+            </ol>
+          </div>
+          <div style="margin-top:14px">
+            <button id="closeHelp" class="btn">Fechar</button>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <div class="captionBox" id="caption" role="status" aria-live="polite"></div>
+
+    <footer>
+      <div class="small">Protótipo — sem anúncios — HTML5</div>
+      <div style="display:flex;gap:8px">
+        <button id="btnMat" class="btn">Ir para Matemática</button>
+        <button id="btnLet" class="btn">Ir para Letras</button>
+      </div>
+    </footer>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
